@@ -18,28 +18,32 @@ class SpaceStation(BaseModel):
 
 def main():
     print("Space Station Data Validation")
-    print("========================================")
-    print("Valid station created:")
 
-    station1 = SpaceStation(
-        station_id="ISS001",
-        name="International Space Station",
-        crew_size=6,
-        power_level=85.5,
-        oxygen_level=92.3,
-        last_maintenance=datetime.now()
-    )
-    print("ID:", station1.station_id)
-    print("Name:", station1.name)
-    print("Crew:", station1.crew_size, "people")
-    print(f"Power: {station1.power_level}%")
-    print(f"Oxygen: {station1.oxygen_level}%")
-    print("Status:",
-          "Operational" if station1.is_operational else "Non Operational")
-
-    print("========================================")
-    print("Expected validation error:")
     try:
+        print("\n========================================")
+        print("Valid station created:")
+        station1 = SpaceStation(
+            station_id="ISS001",
+            name="International Space Station",
+            crew_size=6,
+            power_level=85.5,
+            oxygen_level=92.3,
+            last_maintenance=datetime.now()
+        )
+        print("ID:", station1.station_id)
+        print("Name:", station1.name)
+        print("Crew:", station1.crew_size, "people")
+        print(f"Power: {station1.power_level}%")
+        print(f"Oxygen: {station1.oxygen_level}%")
+        print("Status:",
+              "Operational" if station1.is_operational else "Non Operational")
+
+    except ValidationError as e:
+        print("\n".join(error["msg"] for error in e.errors()))
+
+    try:
+        print("\n========================================")
+        print("Expected validation error:")
         station2 = SpaceStation(
             station_id="ISS002",
             name="International Space Station",
@@ -55,6 +59,7 @@ def main():
         print(f"Oxygen: {station2.oxygen_level}%")
         print("Status:",
               "Operational" if station2.is_operational else "Non Operational")
+
     except ValidationError as e:
         print("\n".join(error["msg"] for error in e.errors()))
 
