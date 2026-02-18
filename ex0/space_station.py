@@ -22,7 +22,7 @@ def main():
     print("Valid station created:")
 
     station1 = SpaceStation(
-        station_id="UNITY001",
+        station_id="ISS001",
         name="International Space Station",
         crew_size=6,
         power_level=85.5,
@@ -41,7 +41,7 @@ def main():
     print("Expected validation error:")
     try:
         station2 = SpaceStation(
-            station_id="UNITY001",
+            station_id="ISS002",
             name="International Space Station",
             crew_size=25,
             power_level=85.5,
